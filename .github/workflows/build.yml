@@ -160,7 +160,9 @@ jobs:
       # ═══════════════════════════════════════
       - name: Setup & decompile
         if: steps.check.outputs.skip != 'true'
-        run: ./fgo-helper apk setup --xapk game.xapk
+        run: |
+          ./fgo-helper apk setup --xapk game.xapk
+          python3 scripts/install_update_ui.py
 
       - name: Build & sign
         if: steps.check.outputs.skip != 'true'
